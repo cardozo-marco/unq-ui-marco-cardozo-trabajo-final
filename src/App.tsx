@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/common/Layout'
-import Inicio from './pages/Inicio'
 import Jugar from './pages/Jugar'
 import Ranking from './pages/Ranking'
-import Reglas from './pages/Reglas'
 import { guardarPuntaje, obtenerRanking, vaciarRanking } from './services/ranking'
 import type { RegistroPuntaje, Tema } from './types'
 
 const TEMA_STORAGE_KEY = 'palabras_encadenadas_tema'
+const SONIDO_STORAGE_KEY = 'palabras_encadenadas_sonido'
 
 function obtenerTemaInicial(): Tema {
   try {
@@ -21,9 +20,21 @@ function obtenerTemaInicial(): Tema {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+function obtenerSonidoInicial(): boolean {
+  try {
+    const guardado = localStorage.getItem(SONIDO_STORAGE_KEY)
+    if (guardado === 'false') return false
+  } catch {
+    // Si localStorage no está disponible, el sonido arranca activo
+  }
+
+  return true
+}
+
 export default function App() {
   const [ranking, setRanking] = useState<RegistroPuntaje[]>(() => obtenerRanking())
   const [tema, setTema] = useState<Tema>(() => obtenerTemaInicial())
+  const [sonidoActivo, setSonidoActivo] = useState<boolean>(() => obtenerSonidoInicial())
 
   useEffect(() => {
     document.documentElement.dataset.theme = tema
@@ -34,8 +45,20 @@ export default function App() {
     }
   }, [tema])
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(SONIDO_STORAGE_KEY, String(sonidoActivo))
+    } catch {
+      // Ignorar error de almacenamiento
+    }
+  }, [sonidoActivo])
+
   const handleToggleTema = useCallback(() => {
     setTema((actual) => (actual === 'dark' ? 'light' : 'dark'))
+  }, [])
+
+  const handleToggleSonido = useCallback(() => {
+    setSonidoActivo((activo) => !activo)
   }, [])
 
   const handlePartidaFinalizada = useCallback((puntaje: number, cantidadPalabras: number) => {
@@ -51,13 +74,25 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout tema={tema} onToggleTema={handleToggleTema} />}>
-          <Route path="/" element={<Inicio />} />
+        <Route
+          element={
+            <Layout
+              tema={tema}
+              sonidoActivo={sonidoActivo}
+              onToggleTema={handleToggleTema}
+              onToggleSonido={handleToggleSonido}
+            />
+          }
+        >
           <Route
-            path="/jugar"
-            element={<Jugar onPartidaFinalizada={handlePartidaFinalizada} />}
+            path="/"
+            element={
+              <Jugar
+                sonidoActivo={sonidoActivo}
+                onPartidaFinalizada={handlePartidaFinalizada}
+              />
+            }
           />
-          <Route path="/reglas" element={<Reglas />} />
           <Route
             path="/ranking"
             element={

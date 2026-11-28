@@ -6,6 +6,8 @@ export interface CadenaPalabrasProps {
 }
 
 export default function CadenaPalabras({ palabras }: CadenaPalabrasProps) {
+  if (palabras.length === 0) return null
+
   return (
     <section className="cadena" aria-label="Cadena de palabras válidas">
       <div className="cadena__header">
@@ -15,30 +17,24 @@ export default function CadenaPalabras({ palabras }: CadenaPalabrasProps) {
         </span>
       </div>
 
-      {palabras.length === 0 ? (
-        <p className="cadena__vacia">
-          Todavía no ingresaste palabras. Escribí la primera para arrancar la cadena.
-        </p>
-      ) : (
-        <ol className="cadena__lista">
-          {palabras.map((palabra, indice) => {
-            const esUltima = indice === palabras.length - 1
-            return (
-              <Fragment key={`${palabra}-${indice}`}>
-                <li className={esUltima ? 'cadena__item cadena__item--actual' : 'cadena__item'}>
-                  <span className="cadena__palabra">{palabra}</span>
-                  <span className="cadena__puntos">+{palabra.length}</span>
+      <ol className="cadena__lista">
+        {palabras.map((palabra, indice) => {
+          const esUltima = indice === palabras.length - 1
+          return (
+            <Fragment key={`${palabra}-${indice}`}>
+              <li className={esUltima ? 'cadena__item cadena__item--actual' : 'cadena__item'}>
+                <span className="cadena__palabra">{palabra}</span>
+                <span className="cadena__puntos">+{palabra.length}</span>
+              </li>
+              {!esUltima && (
+                <li className="cadena__separador" aria-hidden="true">
+                  →
                 </li>
-                {!esUltima && (
-                  <li className="cadena__separador" aria-hidden="true">
-                    →
-                  </li>
-                )}
-              </Fragment>
-            )
-          })}
-        </ol>
-      )}
+              )}
+            </Fragment>
+          )
+        })}
+      </ol>
     </section>
   )
 }

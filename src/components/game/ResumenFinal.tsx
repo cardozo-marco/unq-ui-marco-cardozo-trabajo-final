@@ -46,10 +46,6 @@ export default function ResumenFinal({
         <Link to="/ranking" className="resumen-final__btn resumen-final__btn--secundario">
           Ver ranking
         </Link>
-
-        <Link to="/" className="resumen-final__btn resumen-final__btn--secundario">
-          Volver al inicio
-        </Link>
       </div>
     </section>
   )

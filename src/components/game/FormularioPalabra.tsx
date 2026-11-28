@@ -34,18 +34,11 @@ export default function FormularioPalabra({
     }
   }
 
-  const textoAyuda = letraRequerida
-    ? `La siguiente palabra debe empezar con "${letraRequerida.toUpperCase()}".`
-    : 'Ingresá cualquier palabra válida en español para iniciar la cadena.'
-
   return (
     <form className="formulario-palabra" onSubmit={handleSubmit}>
-      <div className="formulario-palabra__header">
-        <label htmlFor="input-palabra" className="formulario-palabra__label">
-          Tu palabra
-        </label>
-        <span className="formulario-palabra__ayuda">{textoAyuda}</span>
-      </div>
+      <label htmlFor="input-palabra" className="sr-only">
+        Ingresá una palabra
+      </label>
 
       <div className="formulario-palabra__controles">
         <input
@@ -57,8 +50,8 @@ export default function FormularioPalabra({
           onChange={(e) => setEntrada(e.target.value)}
           placeholder={
             letraRequerida
-              ? `Escribí una palabra con ${letraRequerida.toUpperCase()}...`
-              : 'Ej: casa'
+              ? `Palabra que empiece con ${letraRequerida.toUpperCase()}...`
+              : 'Escribí cualquier palabra para empezar...'
           }
           autoComplete="off"
           autoCapitalize="none"

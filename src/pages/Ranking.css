@@ -149,37 +149,22 @@
   gap: 0.75rem;
 }
 
-.ranking__btn-jugar,
-.ranking__btn-volver {
+.ranking__btn-jugar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.7rem 1.3rem;
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.93rem;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.ranking__btn-jugar {
   background: var(--color-primary-gradient);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
+  font-weight: 600;
+  font-size: 0.93rem;
+  transition: background 0.15s ease;
 }
 
 .ranking__btn-jugar:hover {
   background: var(--color-primary-gradient-hover);
-}
-
-.ranking__btn-volver {
-  background-color: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-}
-
-.ranking__btn-volver:hover {
-  border-color: var(--color-primary-border);
-  color: var(--color-primary);
 }
 
 @media (max-width: 600px) {

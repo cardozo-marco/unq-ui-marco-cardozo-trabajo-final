@@ -37,7 +37,7 @@ export default function Ranking({ registros, onVaciarRanking }: RankingProps) {
             <p className="ranking__vacio-texto">
               Jugá una partida para empezar a completar el Top 10 local.
             </p>
-            <Link to="/jugar" className="ranking__btn-jugar">
+            <Link to="/" className="ranking__btn-jugar">
               Jugar primera partida
             </Link>
           </div>
@@ -73,14 +73,13 @@ export default function Ranking({ registros, onVaciarRanking }: RankingProps) {
           </ol>
         )}
 
-        <footer className="ranking__footer">
-          <Link to="/jugar" className="ranking__btn-jugar">
-            Nueva partida
-          </Link>
-          <Link to="/" className="ranking__btn-volver">
-            Volver al inicio
-          </Link>
-        </footer>
+        {registros.length > 0 && (
+          <footer className="ranking__footer">
+            <Link to="/" className="ranking__btn-jugar">
+              Volver a jugar
+            </Link>
+          </footer>
+        )}
       </div>
     </section>
   )
