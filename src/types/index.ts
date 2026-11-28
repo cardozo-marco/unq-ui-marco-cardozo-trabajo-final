@@ -25,3 +25,9 @@ export interface RegistroPuntaje {
   cantidadPalabras: number
   fecha: string
 }
+
+export interface ResultadoRanking {
+  posicion: number | null
+  esNuevoRecord: boolean
+  mejorPuntaje: number
+}

@@ -1,7 +1,12 @@
-import type { RegistroPuntaje } from '../types'
+import type { RegistroPuntaje, ResultadoRanking } from '../types'
 
 const STORAGE_KEY = 'palabras_encadenadas_ranking'
 export const LIMITE_RANKING = 10
+
+export interface GuardadoRanking {
+  registros: RegistroPuntaje[]
+  resultado: ResultadoRanking
+}
 
 function esRegistroValido(item: unknown): item is RegistroPuntaje {
   if (typeof item !== 'object' || item === null) return false
@@ -34,7 +39,7 @@ export function obtenerRanking(): RegistroPuntaje[] {
   }
 }
 
-export function guardarPuntaje(puntaje: number, cantidadPalabras: number): RegistroPuntaje[] {
+export function guardarPuntaje(puntaje: number, cantidadPalabras: number): GuardadoRanking {
   const nuevoRegistro: RegistroPuntaje = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     puntaje,
@@ -43,6 +48,8 @@ export function guardarPuntaje(puntaje: number, cantidadPalabras: number): Regis
   }
 
   const actualizado = ordenarRanking([...obtenerRanking(), nuevoRegistro])
+  const indice = actualizado.findIndex((item) => item.id === nuevoRegistro.id)
+  const posicion = indice === -1 ? null : indice + 1
 
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(actualizado))
@@ -50,7 +57,14 @@ export function guardarPuntaje(puntaje: number, cantidadPalabras: number): Regis
     // Si localStorage no está disponible, devolvemos el ranking actualizado en memoria
   }
 
-  return actualizado
+  return {
+    registros: actualizado,
+    resultado: {
+      posicion,
+      esNuevoRecord: posicion === 1,
+      mejorPuntaje: actualizado[0]?.puntaje ?? puntaje,
+    },
+  }
 }
 
 export function vaciarRanking(): void {

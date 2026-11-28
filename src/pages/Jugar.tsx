@@ -5,12 +5,13 @@ import MensajeFeedback from '../components/game/MensajeFeedback'
 import PanelEstadisticas from '../components/game/PanelEstadisticas'
 import ResumenFinal from '../components/game/ResumenFinal'
 import { ApiError, validarPalabraEnDiccionario } from '../services/api'
-import type { EstadoPartida, MensajeJuego } from '../types'
+import type { EstadoPartida, MensajeJuego, ResultadoRanking } from '../types'
 import { calcularPuntajeCadena } from '../utils/formatters'
 import {
   reproducirSonidoAcierto,
   reproducirSonidoError,
   reproducirSonidoFinPartida,
+  reproducirSonidoRecord,
 } from '../utils/sounds'
 import {
   obtenerLetraInicialRequerida,
@@ -21,7 +22,7 @@ import './Jugar.css'
 
 export interface JugarProps {
   sonidoActivo: boolean
-  onPartidaFinalizada: (puntaje: number, cantidadPalabras: number) => void
+  onPartidaFinalizada: (puntaje: number, cantidadPalabras: number) => ResultadoRanking
 }
 
 export default function Jugar({ sonidoActivo, onPartidaFinalizada }: JugarProps) {
@@ -30,6 +31,7 @@ export default function Jugar({ sonidoActivo, onPartidaFinalizada }: JugarProps)
   const [tiempoRestante, setTiempoRestante] = useState<number>(SEGUNDOS_POR_TURNO)
   const [validando, setValidando] = useState(false)
   const [mensaje, setMensaje] = useState<MensajeJuego | null>(null)
+  const [resultadoRanking, setResultadoRanking] = useState<ResultadoRanking | null>(null)
   const [claveFormulario, setClaveFormulario] = useState(0)
 
   const partidaFinalizadaRef = useRef(false)
@@ -68,13 +70,19 @@ export default function Jugar({ sonidoActivo, onPartidaFinalizada }: JugarProps)
       setEstado('finalizada')
       setMensaje(null)
 
-      if (sonidoActivoRef.current) {
-        reproducirSonidoFinPartida()
-      }
-
+      let resultado: ResultadoRanking | null = null
       if (palabras.length > 0 && !puntajeGuardadoRef.current) {
         puntajeGuardadoRef.current = true
-        onPartidaFinalizada(puntaje, palabras.length)
+        resultado = onPartidaFinalizada(puntaje, palabras.length)
+        setResultadoRanking(resultado)
+      }
+
+      if (sonidoActivoRef.current) {
+        if (resultado?.esNuevoRecord) {
+          reproducirSonidoRecord()
+        } else {
+          reproducirSonidoFinPartida()
+        }
       }
     }
   }, [estado, tiempoRestante, palabras.length, puntaje, onPartidaFinalizada])
@@ -159,6 +167,7 @@ export default function Jugar({ sonidoActivo, onPartidaFinalizada }: JugarProps)
     setTiempoRestante(SEGUNDOS_POR_TURNO)
     setValidando(false)
     setMensaje(null)
+    setResultadoRanking(null)
     setClaveFormulario((prev) => prev + 1)
   }
 
@@ -168,6 +177,7 @@ export default function Jugar({ sonidoActivo, onPartidaFinalizada }: JugarProps)
         <ResumenFinal
           puntajeFinal={puntaje}
           cantidadPalabras={palabras.length}
+          resultadoRanking={resultadoRanking}
           onReiniciar={handleReiniciar}
         />
       ) : (

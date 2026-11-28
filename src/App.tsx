@@ -4,7 +4,7 @@ import Layout from './components/common/Layout'
 import Jugar from './pages/Jugar'
 import Ranking from './pages/Ranking'
 import { guardarPuntaje, obtenerRanking, vaciarRanking } from './services/ranking'
-import type { RegistroPuntaje, Tema } from './types'
+import type { RegistroPuntaje, ResultadoRanking, Tema } from './types'
 
 const TEMA_STORAGE_KEY = 'palabras_encadenadas_tema'
 const SONIDO_STORAGE_KEY = 'palabras_encadenadas_sonido'
@@ -61,10 +61,14 @@ export default function App() {
     setSonidoActivo((activo) => !activo)
   }, [])
 
-  const handlePartidaFinalizada = useCallback((puntaje: number, cantidadPalabras: number) => {
-    const rankingActualizado = guardarPuntaje(puntaje, cantidadPalabras)
-    setRanking(rankingActualizado)
-  }, [])
+  const handlePartidaFinalizada = useCallback(
+    (puntaje: number, cantidadPalabras: number): ResultadoRanking => {
+      const { registros, resultado } = guardarPuntaje(puntaje, cantidadPalabras)
+      setRanking(registros)
+      return resultado
+    },
+    [],
+  )
 
   const handleVaciarRanking = useCallback(() => {
     vaciarRanking()

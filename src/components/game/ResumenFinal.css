@@ -11,23 +11,54 @@
   gap: 0.9rem;
 }
 
-.resumen-final__badge {
+.resumen-final--record {
+  border-color: var(--color-warning-border);
+}
+
+.resumen-final__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.resumen-final__badge,
+.resumen-final__logro {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-danger-soft);
-  border: 1px solid var(--color-danger-border);
-  color: var(--color-danger);
   font-size: 0.76rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
+.resumen-final__badge {
+  background-color: var(--color-danger-soft);
+  border: 1px solid var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.resumen-final__logro {
+  background-color: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.resumen-final__logro--record {
+  background-color: var(--color-rank-1-bg);
+  border-color: var(--color-warning-border);
+  color: var(--color-rank-1-text);
+}
+
 .resumen-final__titulo {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 800;
+}
+
+.resumen-final--record .resumen-final__titulo {
+  color: var(--color-rank-1-text);
 }
 
 .resumen-final__descripcion {

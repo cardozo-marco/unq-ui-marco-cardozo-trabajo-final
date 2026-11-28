@@ -85,3 +85,18 @@ export function reproducirSonidoFinPartida(): void {
     // Ignorar si el navegador bloquea la reproducción de audio
   }
 }
+
+export function reproducirSonidoRecord(): void {
+  try {
+    const ctx = obtenerAudioContext()
+    if (!ctx) return
+
+    const ahora = ctx.currentTime
+    reproducirNota(ctx, 523.25, ahora, 0.12, 'sine', 0.09)
+    reproducirNota(ctx, 659.25, ahora + 0.09, 0.12, 'sine', 0.09)
+    reproducirNota(ctx, 783.99, ahora + 0.18, 0.14, 'sine', 0.1)
+    reproducirNota(ctx, 1046.5, ahora + 0.28, 0.28, 'sine', 0.11)
+  } catch {
+    // Ignorar si el navegador bloquea la reproducción de audio
+  }
+}
